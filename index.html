@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l’Avent · Illumin&amp;Son</title>
+<meta name="description" content="24 portes à ouvrir, 24 instants pour soi.">
+<meta name="theme-color" content="#060b2a">
+
+<!-- APERÇU DE PARTAGE : adresse publique du site -->
+<link rel="canonical" href="https://illumineson.github.io/avent-illuminson/">
+<meta property="og:url" content="https://illumineson.github.io/avent-illuminson/">
+<meta property="og:image" content="https://illumineson.github.io/avent-illuminson/images/partage.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Illumin&amp;Son">
+<meta property="og:title" content="24 jours pour redécouvrir la magie de l’existence">
+<meta property="og:description" content="24 portes à ouvrir, 24 instants pour soi.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calendrier de l’Avent Illumin&amp;Son">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--nuit:#060b2a;--roi:#14237a;--or:#e2bd63;--or2:#fff0bd;--texte:#f3eedd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-variant-numeric:lining-nums;min-height:100vh;color:var(--texte);font-family:'Nunito Sans',system-ui,sans-serif;line-height:1.55;
+ background:radial-gradient(ellipse at 50% 0%,var(--roi),transparent 65%),radial-gradient(ellipse at 85% 90%,#101b5c,transparent 55%),var(--nuit);background-color:var(--nuit);overflow-x:hidden}
+body.fige{overflow:hidden}
+#ciel,#metatron{position:fixed;pointer-events:none;z-index:0}
+#ciel{left:0;top:0;width:100%;height:100%}
+#metatron{left:50%;top:50%;width:min(130vmin,900px);transform:translate(-50%,-50%);opacity:.09;animation:tourne 240s linear infinite}
+@keyframes tourne{to{transform:translate(-50%,-50%) rotate(360deg)}}
+main,header,footer{position:relative;z-index:1}
+header{text-align:center;padding:36px 16px 20px}
+h1{font:400 clamp(3rem,13vw,5.5rem)/1.1 'Great Vibes',cursive;color:var(--or);text-shadow:0 0 24px #e2bd6366}
+.slogan{font:italic 500 1.15rem 'Cormorant Garamond',serif;color:var(--or2)}
+h2.titre{font:700 clamp(1.5rem,6vw,2.1rem)/1.2 'Cormorant Garamond',serif;margin:18px auto 0;max-width:640px;text-wrap:balance}
+.sous-titre{font:italic 500 1.15rem 'Cormorant Garamond',serif;color:var(--or2);margin-top:6px}
+#etat{opacity:.85;font-size:.95rem;margin-top:12px;letter-spacing:.04em}
+.outils{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto;padding:12px 14px 30px}
+@media(min-width:640px){.grille{grid-template-columns:repeat(6,1fr);gap:14px}}
+.case{aspect-ratio:1;border:1px solid #e2bd6399;border-radius:50% 50% 14px 14px;background:linear-gradient(160deg,#1b2d8f99,#0a1140cc);color:var(--or);
+ font:700 clamp(1.5rem,7vw,2.2rem) 'Cormorant Garamond',serif;cursor:pointer;position:relative;font-variant-numeric:lining-nums;transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.case:hover,.case:focus-visible{transform:translateY(-3px);box-shadow:0 0 22px #e2bd6377;outline:none}
+.case:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+.case.verrou{opacity:.55;color:#cdbf95}
+.case.verrou::after{content:"✦";position:absolute;bottom:5px;left:0;right:0;font-size:.7rem}
+.case.ouverte{background:radial-gradient(circle at 50% 60%,#fff0bd,#e2bd63 55%,#9c7428);color:#14194a}
+.case.jour{box-shadow:0 0 18px 3px #e2bd6388;animation:pulse 2s ease-in-out infinite}
+.case.final{border-width:3px;border-style:double}
+@keyframes pulse{50%{box-shadow:0 0 30px 8px #e2bd63bb}}
+.case.tremble{animation:tremble .4s}
+@keyframes tremble{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.btn{display:inline-block;background:transparent;color:var(--or2);border:1px solid var(--or);border-radius:99px;padding:9px 18px;font:600 .9rem 'Nunito Sans',sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#e2bd6326}
+.btn.plein{background:var(--or);color:#14194a}
+.btn.discret{border-color:#e2bd6377;font-weight:400}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* Fenêtre d'une porte */
+dialog{position:fixed;inset:0;margin:auto;width:calc(100% - 20px);max-width:580px;height:fit-content;max-height:92vh;max-height:92dvh;padding:0;overflow:hidden;
+ border:1px solid var(--or);border-radius:70px 70px 22px 22px;color:var(--texte);background:radial-gradient(ellipse at top,#22369f,#080e36 55%);box-shadow:0 0 60px #e2bd6355}
+dialog[open]{display:flex;flex-direction:column;animation:eclot .55s ease-out}
+dialog::backdrop{background:#020412bb;backdrop-filter:blur(4px)}
+@keyframes eclot{from{opacity:0;transform:scale(.85)}}
+.croix{flex:none;align-self:flex-end;margin:12px 14px 4px;width:44px;height:44px;border-radius:50%;border:1px solid var(--or);background:#080e36ee;color:var(--or2);font-size:1.7rem;line-height:1;cursor:pointer}
+.defile{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0;padding:4px 22px 28px;outline:none}
+@media(min-width:640px){.defile{padding-left:42px;padding-right:42px}}
+.categorie{color:var(--or);font:italic 500 1.15rem 'Cormorant Garamond',serif;text-align:center}
+#dTitre{font:700 1.9rem/1.2 'Cormorant Garamond',serif;color:var(--or2);margin:6px 0 22px;text-align:center}
+#dImage{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;border-radius:14px;margin-bottom:22px}
+#dTexte{text-align:left;font-size:1.08rem;line-height:1.75}
+#dTexte p{white-space:pre-line;margin-bottom:1.05em}
+.invitation{text-align:center;margin-top:26px;padding:18px 16px;border:1px solid #e2bd6355;border-radius:16px;background:#e2bd6314}
+.invitation h4{font:700 1.35rem 'Cormorant Garamond',serif;color:var(--or);margin-bottom:8px}
+#dInvitation p{white-space:pre-line;font:500 1.28rem/1.55 'Cormorant Garamond',serif;color:var(--or2)}
+#dInvitation p+p{margin-top:.8em}
+#dMedias>*{margin-top:22px}
+audio{display:block;width:100%}
+.legende{text-align:center;color:var(--or);font:italic 500 1.1rem 'Cormorant Garamond',serif;margin-bottom:6px}
+.video{position:relative;aspect-ratio:16/9;border:1px solid #e2bd6366;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#050926}
+.video iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+.centre{text-align:center}
+.separateur{display:flex;align-items:center;gap:14px;color:var(--or);margin:26px 0 18px}
+.separateur::before,.separateur::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--or))}
+.separateur::after{transform:scaleX(-1)}
+#dFin{text-align:center;font:italic 500 1.2rem/1.55 'Cormorant Garamond',serif}
+#dFin p{white-space:pre-line;margin-bottom:.8em}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.defile .actions{margin-top:22px}
+
+footer{text-align:center;padding:0 16px 40px;font-size:.9rem}
+#message{min-height:1.6em;color:var(--or2);margin-bottom:12px;overflow-wrap:anywhere}
+#liens{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#admin{position:relative;z-index:1;max-width:760px;margin:0 auto 40px;padding:20px 14px;background:#050926ee;border:1px solid #e2bd6366;border-radius:16px}
+#admin h2,#admin h3{font:700 1.6rem 'Cormorant Garamond',serif;color:var(--or)}
+#admin h3{font-size:1.3rem;margin-top:24px}
+#admin label{display:block;font-size:.85rem;margin-top:10px;color:var(--or2)}
+#admin input,#admin textarea,#admin select{width:100%;padding:9px;border-radius:8px;border:1px solid #e2bd6355;background:#0d1650;color:var(--texte);font:inherit;font-size:16px}
+#admin textarea{min-height:100px}
+#admin textarea#fTexte{min-height:260px}
+#admin .actions{justify-content:flex-start;margin-top:14px}
+#apercus{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+#apercus .case{font-size:1.2rem}
+#adminMsg{margin-top:12px;color:var(--or2);font-weight:700}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<svg id="metatron" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+
+<header>
+  <h1>Illumin&amp;Son</h1>
+  <p class="slogan">La magie de la lumière et du son</p>
+  <h2 class="titre">24 jours pour redécouvrir la magie de l’existence</h2>
+  <p class="sous-titre">24 portes à ouvrir, 24 instants pour soi.</p>
+  <p id="etat"></p>
+  <div class="outils"><button class="btn" id="btnSon" type="button"></button></div>
+</header>
+
+<main id="public">
+  <div class="grille" id="grille"></div>
+</main>
+
+<footer>
+  <p id="message" role="status"></p>
+  <button class="btn discret" id="partager" type="button">Partager le calendrier</button>
+  <nav id="liens" aria-label="Retrouver Illumin&amp;Son"></nav>
+</footer>
+
+<section id="admin" hidden>
+  <h2>Administration</h2>
+  <form id="connexion">
+    <label>Mot de passe<input id="cle" type="password" autocomplete="current-password" required></label>
+    <div class="actions"><button class="btn plein" id="entrer" type="submit">Se connecter</button></div>
+  </form>
+  <div id="panneau" hidden>
+  <div class="actions">
+    <button class="btn" id="charger" type="button">Recharger depuis le Worker</button>
+    <button class="btn" id="importer" type="button">Importer JSON</button>
+    <button class="btn discret" id="sortir" type="button">Se déconnecter</button>
+    <input type="file" id="fichier" accept=".json,application/json" hidden>
+  </div>
+
+  <h3>Aperçu des 24 portes</h3>
+  <div id="apercus"></div>
+
+  <h3>Modifier une porte</h3>
+  <fieldset id="champs" style="border:0">
+    <label>Jour<select id="fJour"></select></label>
+    <label>Catégorie<input id="j_categorie"></label>
+    <label>Titre<input id="j_titre"></label>
+    <label>Texte principal (ligne vide = nouveau paragraphe)<textarea id="j_texte"></textarea></label>
+    <label>L’invitation du jour<textarea id="j_invitation"></textarea></label>
+    <label>Message de fin (retour le lendemain ; le 24 : message final)<textarea id="j_fin"></textarea></label>
+    <label>Audio / voyage sonore (ex. audio/mon-voyage.mp3)<input id="j_audio"></label>
+    <label>Image (ex. images/ma-photo.jpg)<input id="j_image"></label>
+    <label>Vidéo YouTube (adresse de la vidéo)<input id="j_video" type="url"></label>
+    <label>Lien externe (https://…)<input id="j_lien" type="url"></label>
+    <label>Intitulé du lien<input id="j_lienTexte"></label>
+    <div class="actions"><button class="btn" id="voir" type="button">Prévisualiser cette porte</button></div>
+
+    <h3>Réglages généraux</h3>
+    <label>Signature sonore (vide = bol synthétisé)<input id="g_signature"></label>
+    <label>Site Internet (https://…)<input id="l_site" type="url"></label>
+    <label>Instagram (https://…)<input id="l_instagram" type="url"></label>
+    <label>Facebook (https://…)<input id="l_facebook" type="url"></label>
+    <label>WhatsApp (https://wa.me/262XXXXXXXXX)<input id="l_whatsapp" type="url"></label>
+    <label>Autre lien « Contacter » (facultatif)<input id="l_contact" type="url"></label>
+    <div class="actions">
+      <button class="btn plein" id="publier" type="button">Publier en ligne</button>
+      <button class="btn" id="exporter" type="button">Exporter une sauvegarde (privée)</button>
+    </div>
+  </fieldset>
+  </div>
+  <p id="adminMsg" role="status"></p>
+</section>
+
+<dialog id="boite" aria-labelledby="dTitre">
+  <button class="croix" id="croix" type="button" aria-label="Fermer">×</button>
+  <div class="defile" id="defile" tabindex="-1">
+    <p class="categorie" id="dCat"></p>
+    <h3 id="dTitre"></h3>
+    <img id="dImage" alt="" hidden>
+    <div id="dTexte"></div>
+    <section class="invitation" id="dBlocInvitation">
+      <h4>L’invitation du jour</h4>
+      <div id="dInvitation"></div>
+    </section>
+    <div id="dMedias">
+      <div id="dBlocAudio" hidden><p class="legende">Voyage sonore</p><audio id="dAudio" controls preload="none"></audio></div>
+      <div id="dBlocVideo" hidden></div>
+      <p class="centre" id="dBlocLien" hidden><a class="btn" id="dLien" target="_blank" rel="noopener"></a></p>
+    </div>
+    <div id="dBas">
+      <div class="separateur" id="dSeparateur" aria-hidden="true">✧</div>
+      <div id="dFin"></div>
+    </div>
+    <div class="actions">
+      <button class="btn discret" id="dSon" type="button">Réécouter la signature</button>
+      <button class="btn plein" id="dFermer" type="button">Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ===== RÉGLAGE À RENSEIGNER ===== */
+const WORKER_URL = "https://avent-illuminson.illumineson.workers.dev";   // ex. "https://avent-illuminson.moncompte.workers.dev" (sans / final)
+
+const ANNEE = 2026;
+const FUSEAU = "Indian/Reunion";          // les portes s'ouvrent à minuit, heure de La Réunion
+const SIGNATURE = "audio/illumineson.mp3";
+/* Aucun texte du calendrier n'est écrit dans ce fichier : tout vient du Worker. */
+
+const ORDRE = [7,18,2,11,23,5,14,1,20,9,16,3,22,12,6,19,10,24,4,15,8,21,13,17];
+const NOTES = [261.63,293.66,329.63,392,440,523.25];
+const CHAMPS = ["categorie","titre","texte","invitation","fin","audio","image","video","lien","lienTexte"];
+const LIENS = {site:"Site Internet",instagram:"Instagram",facebook:"Facebook",whatsapp:"WhatsApp",contact:"Contacter"};
+const $ = id => document.getElementById(id);
+const estAdmin = new URLSearchParams(location.search).has("admin") || location.hash === "#admin";
+
+function lire(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function ecrire(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const CLE_OUVERTES = "avent-illuminson-"+ANNEE;
+const CLE_CACHE = CLE_OUVERTES+"-cache";
+const CLE_SON = "avent-illuminson-son";
+const ouvertes = new Set([].concat(lire(CLE_OUVERTES)||[]));
+let sonActif = lire(CLE_SON) !== false;
+
+const t = v => typeof v === "string" ? v : "";
+/* Accepte l'ancien format (sans invitation, avec « contact ») comme le nouveau */
+function normaliser(d){
+  if(!d || !Array.isArray(d.jours) || d.jours.length!==24) throw new Error("format attendu : 24 jours");
+  const l = d.liens || {contact:d.contact};
+  return {
+    version:2,
+    signature: typeof d.signature==="string" ? d.signature : SIGNATURE,
+    liens: Object.fromEntries(Object.keys(LIENS).map(k=>[k,t(l[k])])),
+    jours: d.jours.map(j => (!j || j.verrouille) ? {verrouille:true} : Object.fromEntries(CHAMPS.map(c=>[c,t(j[c])])))
+  };
+}
+const squelette = () => normaliser({jours:Array.from({length:24},()=>({}))});
+let data = null;                 // aucun contenu tant que rien n'est chargé
+let etatContenu = "chargement";  // chargement | pret | vide | erreur
+
+/* ===== DATES (heure du serveur quand elle est connue) ===== */
+let decalage = 0;
+const formatJour = new Intl.DateTimeFormat("en-US",{timeZone:FUSEAU,year:"numeric",month:"2-digit",day:"2-digit"});
+function aujourdhui(){
+  const p = Object.fromEntries(formatJour.formatToParts(new Date(Date.now()+decalage)).map(x=>[x.type,x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+const dateCase = n => `${ANNEE}-12-${String(n).padStart(2,"0")}`;
+const accessible = n => aujourdhui() >= dateCase(n);
+const nomJour = n => `${n===1?"1er":n} décembre`;
+
+function urlSure(u){
+  if(!u) return "";
+  try{const x=new URL(u,location.href);return ["http:","https:"].includes(x.protocol)?x.href:""}catch(e){return ""}
+}
+function idYoutube(u){
+  try{
+    const x=new URL(u), h=x.hostname.replace(/^(www|m|music)\./,"");
+    let id="";
+    if(h==="youtu.be") id=x.pathname.split("/")[1];
+    else if(h==="youtube.com"||h==="youtube-nocookie.com")
+      id = x.searchParams.get("v") || (x.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)||[])[1];
+    return /^[\w-]{11}$/.test(id||"") ? id : "";
+  }catch(e){return ""}
+}
+
+/* ===== SON : signature MP3, sinon bol synthétisé. Toujours après un geste du visiteur ===== */
+let ctx, sortie, signatureAudio, jeton = 0;
+function arreterSignature(){
+  jeton++;
+  if(signatureAudio) signatureAudio.pause();
+  if(sortie){sortie.disconnect(); sortie=null}
+}
+function preparerBol(){
+  try{ctx = ctx || new (window.AudioContext||window.webkitAudioContext)(); ctx.resume()}catch(e){}
+}
+function bol(n){
+  try{
+    const f=NOTES[(n-1)%NOTES.length], debut=ctx.currentTime;
+    sortie=ctx.createGain(); sortie.connect(ctx.destination);
+    [[1,.22,6],[1.004,.16,6],[2.76,.07,3.5],[5.4,.025,1.8]].forEach(([r,v,d])=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=f*r;
+      g.gain.setValueAtTime(0.0001,debut);
+      g.gain.exponentialRampToValueAtTime(v,debut+.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,debut+d);
+      o.connect(g); g.connect(sortie); o.start(debut); o.stop(debut+d);
+    });
+  }catch(e){}
+}
+function chargerSignature(){
+  const src = urlSure(data ? data.signature : SIGNATURE);
+  if(!src){signatureAudio=null; return null}
+  if(!signatureAudio || signatureAudio.src!==src || signatureAudio.error){
+    signatureAudio = new Audio(); signatureAudio.preload="auto"; signatureAudio.src=src;
+  }
+  return signatureAudio;
+}
+/* À appeler uniquement depuis un clic */
+function jouerSignature(n){
+  arreterSignature();
+  if(!sonActif) return;
+  preparerBol();
+  const a=chargerSignature(), moi=jeton;
+  if(!a) return bol(n);
+  try{a.currentTime=0}catch(e){}
+  const p=a.play();
+  if(p) p.catch(e=>{ if(moi===jeton && e.name!=="AbortError") bol(n) });
+}
+function majBoutonSon(){
+  $("btnSon").textContent = sonActif?"🔔 Son activé":"🔕 Son coupé";
+  $("btnSon").setAttribute("aria-pressed",sonActif);
+  $("dSon").hidden = !sonActif;
+}
+$("btnSon").onclick=()=>{sonActif=!sonActif; ecrire(CLE_SON,sonActif); if(!sonActif) arreterSignature(); majBoutonSon()};
+
+/* ===== GRILLE ===== */
+let dernierJour = "";
+function afficherGrille(){
+  const g=$("grille"), actif=document.activeElement && document.activeElement.dataset.n;
+  g.textContent="";
+  const jour=aujourdhui(); dernierJour=jour;
+  ORDRE.forEach(n=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=n; b.className="case"; b.dataset.n=n;
+    const ok=accessible(n), vue=ok&&ouvertes.has(n);
+    if(!ok) b.classList.add("verrou");
+    if(vue) b.classList.add("ouverte");
+    if(jour===dateCase(n)&&!vue) b.classList.add("jour");
+    if(n===24) b.classList.add("final");
+    b.setAttribute("aria-label",`Porte du ${nomJour(n)}${!ok?", verrouillée":vue?", déjà ouverte":""}`);
+    b.onclick=()=>toucher(n,b);
+    g.appendChild(b);
+    if(actif==n) b.focus({preventScroll:true});
+  });
+  const nb=[...ouvertes].filter(n=>n>=1&&n<=24&&accessible(n)).length;
+  $("etat").textContent=`${nb} porte${nb>1?"s":""} ouverte${nb>1?"s":""} sur 24`;
+}
+const dire = m => $("message").textContent=m;
+function toucher(n,b){
+  if(!accessible(n)){
+    dire(`Patience… cette porte s’ouvrira le ${nomJour(n)} ✨`);
+    b.classList.remove("tremble"); void b.offsetWidth; b.classList.add("tremble"); return;
+  }
+  const j=data && data.jours[n-1];
+  if(j && !j.verrouille && j.titre){ouvrir(n,false); return}
+  dire(etatContenu==="chargement" ? "Le calendrier s’éveille… touche à nouveau la porte dans un instant."
+      : etatContenu==="erreur" ? "La connexion est momentanément indisponible. Réessaie dans un instant."
+      : "Cette porte se prépare encore. Réessaie dans un instant ✨");
+  if(etatContenu!=="chargement") chargerContenu();
+}
+
+/* ===== FENÊTRE D'UNE PORTE ===== */
+let courant=1;
+function paragraphes(el,texte){
+  el.textContent="";
+  texte.replace(/\r/g,"").split(/\n\s*\n/).filter(x=>x.trim()).forEach(x=>{
+    const p=document.createElement("p"); p.textContent=x.trim(); el.appendChild(p);
+  });
+}
+function preparerVideo(adresse,titre){
+  const bloc=$("dBlocVideo"); bloc.textContent=""; const id=idYoutube(adresse); bloc.hidden=!id;
+  if(!id) return;
+  const cadre=document.createElement("div"); cadre.className="video";
+  const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent="▶ Voir la vidéo";
+  b.onclick=()=>{
+    arreterSignature(); $("dAudio").pause();
+    const f=document.createElement("iframe");
+    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
+    f.title=titre; f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true;
+    f.referrerPolicy="strict-origin-when-cross-origin";
+    cadre.textContent=""; cadre.appendChild(f);
+  };
+  cadre.appendChild(b);
+  const p=document.createElement("p"); p.className="centre";
+  const a=document.createElement("a"); a.href="https://www.youtube.com/watch?v="+id; a.target="_blank"; a.rel="noopener";
+  a.textContent="Ouvrir sur YouTube"; a.style.color="var(--or)"; p.appendChild(a);
+  bloc.append(cadre,p);
+}
+function ouvrir(n,apercu){
+  const j=data.jours[n-1];
+  courant=n; dire("");
+  $("dCat").textContent=`${nomJour(n)} · ${j.categorie}`;
+  $("dTitre").textContent=j.titre;
+  const img=$("dImage"), srcImg=urlSure(j.image);
+  img.hidden=!srcImg; img.alt=j.titre; img.onerror=()=>img.hidden=true;
+  if(srcImg) img.src=srcImg; else img.removeAttribute("src");
+  paragraphes($("dTexte"),j.texte);
+  paragraphes($("dInvitation"),j.invitation); $("dBlocInvitation").hidden=!j.invitation.trim();
+  const audio=$("dAudio"), srcAudio=urlSure(j.audio);
+  $("dBlocAudio").hidden=!srcAudio;
+  if(srcAudio) audio.src=srcAudio; else audio.removeAttribute("src");
+  preparerVideo(j.video,j.titre);
+  const h=urlSure(j.lien); $("dBlocLien").hidden=!h;
+  if(h){$("dLien").href=h; $("dLien").textContent=j.lienTexte||"Découvrir"} else $("dLien").removeAttribute("href");
+  /* Le 24, le message final précède le séparateur, comme dans le texte d'origine */
+  paragraphes($("dFin"),j.fin);
+  if(n===24) $("dBas").append($("dFin"),$("dSeparateur")); else $("dBas").append($("dSeparateur"),$("dFin"));
+  document.body.classList.add("fige");
+  $("boite").showModal();
+  $("defile").scrollTop=0; $("defile").focus({preventScroll:true});
+  jouerSignature(n);
+  if(!apercu){ouvertes.add(n); ecrire(CLE_OUVERTES,[...ouvertes]); afficherGrille()}
+}
+function nettoyer(){
+  arreterSignature(); $("dAudio").pause(); $("dBlocVideo").textContent=""; document.body.classList.remove("fige");
+}
+function fermer(){nettoyer(); $("boite").close()}
+$("croix").onclick=$("dFermer").onclick=fermer;
+$("boite").addEventListener("close",()=>{ if(!$("boite").open) nettoyer() });
+$("boite").addEventListener("click",e=>{ if(e.target===$("boite")) fermer() });
+$("dSon").onclick=()=>{$("dAudio").pause(); pauseVideo(); jouerSignature(courant)};
+function pauseVideo(){
+  const f=$("dBlocVideo").querySelector("iframe");
+  if(f) f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}',"*");
+}
+/* Un voyage sonore interrompt la signature : jamais de superposition */
+$("dAudio").addEventListener("play",()=>{arreterSignature(); pauseVideo()});
+
+/* ===== PARTAGE ET LIENS ===== */
+$("partager").onclick=async()=>{
+  const url=location.origin+location.pathname.replace(/index\.html$/,"");
+  if(navigator.share){
+    try{await navigator.share({title:"24 jours pour redécouvrir la magie de l’existence",text:"24 portes à ouvrir, 24 instants pour soi.",url});return}
+    catch(e){if(e.name==="AbortError") return}
+  }
+  try{await navigator.clipboard.writeText(url); dire("Lien copié ✨")}
+  catch(e){dire("Copie ce lien : "+url)}
+};
+function afficherLiens(){
+  const nav=$("liens"); nav.textContent="";
+  for(const [k,nom] of Object.entries(LIENS)){
+    const h=data && urlSure(data.liens[k]); if(!h) continue;
+    const a=document.createElement("a"); a.className="btn discret"; a.href=h; a.target="_blank"; a.rel="noopener"; a.textContent=nom;
+    nav.appendChild(a);
+  }
+}
+
+/* ===== CHARGEMENT PUBLIC ===== */
+let enCours=false;
+async function chargerContenu(){
+  if(enCours) return; enCours=true;
+  const arret=new AbortController(), minuteur=setTimeout(()=>arret.abort(),10000);
+  try{
+    if(!WORKER_URL) throw new Error("Worker non configuré");
+    const r=await fetch(WORKER_URL,{cache:"no-store",signal:arret.signal});
+    if(!r.ok) throw new Error(r.status);
+    const d=await r.json();
+    if(typeof d.maintenant==="number") decalage=d.maintenant-Date.now();
+    if(d.vide){data=null; etatContenu="vide"; ecrire(CLE_CACHE,null); dire("Le calendrier se prépare. Reviens très vite ✨")}
+    else{data=normaliser(d); etatContenu="pret"; ecrire(CLE_CACHE,data); dire("")}
+  }catch(e){
+    /* Secours : seulement les portes déjà reçues par ce visiteur */
+    if(!data){const c=lire(CLE_CACHE); if(c){try{data=normaliser(c)}catch(x){}}}
+    etatContenu="erreur";
+    if(!data) dire("Le calendrier est momentanément indisponible. Reviens dans un instant ✨");
+  }finally{clearTimeout(minuteur); enCours=false}
+  chargerSignature(); afficherLiens(); afficherGrille();
+}
+
+/* ===== ADMINISTRATION ===== */
+function initAdmin(){
+  $("admin").hidden=false; $("public").hidden=true; $("etat").hidden=true; $("partager").hidden=true;
+  let pret=false, modifie=false;
+  const info = m => $("adminMsg").textContent=m;
+  const sel=$("fJour");
+  for(let n=1;n<=24;n++){
+    sel.add(new Option(nomJour(n),n));
+    const b=document.createElement("button"); b.type="button"; b.className="case"; b.textContent=n;
+    b.setAttribute("aria-label","Aperçu du "+nomJour(n));
+    b.onclick=()=>{ if(!pret) return info("Charge ou importe d’abord les contenus."); sel.value=n; remplir(); ouvrir(n,true) };
+    $("apercus").appendChild(b);
+  }
+  function remplir(){
+    $("champs").disabled=!pret;
+    if(!pret) return;
+    const j=data.jours[sel.value-1];
+    CHAMPS.forEach(c=>$("j_"+c).value=j[c]);
+    $("g_signature").value=data.signature;
+    Object.keys(LIENS).forEach(k=>$("l_"+k).value=data.liens[k]);
+  }
+  function adopter(d){data=d; pret=true; etatContenu="pret"; remplir(); afficherLiens()}
+  CHAMPS.forEach(c=>$("j_"+c).oninput=e=>{data.jours[sel.value-1][c]=e.target.value; modifie=true});
+  $("g_signature").oninput=e=>{data.signature=e.target.value.trim(); modifie=true};
+  Object.keys(LIENS).forEach(k=>$("l_"+k).oninput=e=>{data.liens[k]=e.target.value.trim(); modifie=true; afficherLiens()});
+  sel.onchange=remplir;
+  $("voir").onclick=()=>ouvrir(+sel.value,true);
+  const auth=()=>({Authorization:"Bearer "+$("cle").value.trim()});
+  const erreur=r=>new Error(r.status===401?"mot de passe refusé":"erreur "+r.status);
+  /* Le mot de passe est vérifié par le Worker : rien n'est écrit dans cette page */
+  async function recuperer(){
+    const r=await fetch(WORKER_URL+"?admin",{headers:auth(),cache:"no-store"});
+    if(!r.ok) throw erreur(r);
+    const d=await r.json();
+    adopter(d.vide ? squelette() : normaliser(d)); modifie=false;
+    info(d.vide?"La base est vide : importe ton fichier JSON privé, puis publie.":"Contenus chargés ✔");
+  }
+  $("connexion").onsubmit=async e=>{
+    e.preventDefault();
+    if(!WORKER_URL) return info("Worker non configuré : renseigne WORKER_URL dans index.html.");
+    if(/[^\x20-\x7E]/.test($("cle").value)) return info("Mot de passe sans accents ni caractères spéciaux étendus.");
+    try{
+      info("Connexion…"); $("entrer").disabled=true;
+      await recuperer();
+      $("connexion").hidden=true; $("panneau").hidden=false;
+    }catch(err){info("Connexion impossible : "+err.message)}
+    finally{$("entrer").disabled=false}
+  };
+  $("charger").onclick=async()=>{
+    if(modifie && !confirm("Abandonner les modifications non publiées ?")) return;
+    try{info("Chargement…"); await recuperer()}
+    catch(e){info("Chargement impossible : "+e.message)}
+  };
+  $("sortir").onclick=()=>location.reload();
+  $("publier").onclick=async()=>{
+    const manquants=data.jours.map((j,i)=>(!j.titre.trim()||!j.texte.trim())?i+1:0).filter(Boolean);
+    if(manquants.length) return info("Publication annulée, titre ou texte manquant : jour(s) "+manquants.join(", "));
+    try{
+      info("Publication…"); $("publier").disabled=true;
+      const r=await fetch(WORKER_URL,{method:"POST",headers:{...auth(),"Content-Type":"application/json"},body:JSON.stringify(data)});
+      if(!r.ok) throw erreur(r);
+      modifie=false; info("Publié ✔ (visible en ligne d’ici une à deux minutes)");
+    }catch(e){info("Publication impossible : "+e.message)}
+    finally{$("publier").disabled=false}
+  };
+  $("exporter").onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    a.download=`contenu-${ANNEE}-PRIVE.json`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    info("Sauvegarde exportée. Ne la dépose jamais sur GitHub.");
+  };
+  $("importer").onclick=()=>$("fichier").click();
+  $("fichier").onchange=async e=>{
+    try{
+      const d=normaliser(JSON.parse((await e.target.files[0].text()).replace(/^﻿/,"")));
+      if(d.jours.some(j=>j.verrouille)) throw new Error("ce fichier ne contient pas les 24 jours");
+      adopter(d); modifie=true; info("Fichier importé ✔ Vérifie les aperçus, puis publie.");
+    }catch(err){info("Import impossible : "+err.message)}
+    e.target.value="";
+  };
+  addEventListener("beforeunload",e=>{ if(modifie){e.preventDefault(); e.returnValue=""} });
+  remplir();
+}
+
+/* ===== DÉCOR ===== */
+(function metatron(){
+  const p=[[0,0]];
+  [34,68].forEach(r=>{for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;p.push([r*Math.cos(a),r*Math.sin(a)])}});
+  let s='<g fill="none" stroke="#e2bd63" stroke-width=".5">';
+  p.forEach((a,i)=>p.slice(i+1).forEach(b=>s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`));
+  p.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="17"/>`);
+  $("metatron").innerHTML=s+'<circle r="90"/><circle r="104" stroke-dasharray="2 4"/></g>';
+})();
+function etoiles(){
+  const c=$("ciel"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  for(let i=0;i<180;i++){
+    x.fillStyle=`rgba(255,240,189,${Math.random()*.7+.1})`;
+    x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*1.4,0,7);x.fill();
+  }
+}
+let largeur=innerWidth; addEventListener("resize",()=>{if(innerWidth!==largeur){largeur=innerWidth;etoiles()}});
+
+/* ===== DÉMARRAGE ===== */
+etoiles(); majBoutonSon();
+addEventListener("hashchange",()=>location.reload());
+if(estAdmin) initAdmin();
+else{
+  afficherGrille(); chargerSignature(); chargerContenu();
+  /* Passage de minuit, retour sur l'onglet, retour arrière sur iPhone */
+  setInterval(()=>{ if(aujourdhui()!==dernierJour){afficherGrille(); chargerContenu()} },5000);
+  const reprendre=()=>{ if(!document.hidden){afficherGrille(); chargerContenu()} };
+  document.addEventListener("visibilitychange",reprendre);
+  addEventListener("pageshow",e=>{ if(e.persisted) reprendre() });
+}
+</script>
+</body>
+</html>
