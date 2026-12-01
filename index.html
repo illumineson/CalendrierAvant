@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Calendrier de l’Avent Illumin&amp;Son">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{--nuit:#060b2a;--roi:#14237a;--or:#e2bd63;--or2:#fff0bd;--texte:#f3eedd}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,7 +46,7 @@ h2.titre{font:700 clamp(1.5rem,6vw,2.1rem)/1.2 'Cormorant Garamond',serif;margin
  font:700 clamp(1.5rem,7vw,2.2rem) 'Cormorant Garamond',serif;cursor:pointer;position:relative;font-variant-numeric:lining-nums;transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
 .case:hover,.case:focus-visible{transform:translateY(-3px);box-shadow:0 0 22px #e2bd6377;outline:none}
 .case:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
-.case.verrou{opacity:.8;color:var(--or)} /* chiffres dorés sur les portes fermées */
+.case.verrou{opacity:.8;color:var(--or)}
 .case.verrou::after{content:"✦";position:absolute;bottom:5px;left:0;right:0;font-size:.7rem}
 .case.ouverte{background:radial-gradient(circle at 50% 60%,#fff0bd,#e2bd63 55%,#9c7428);color:#14194a}
 .case.jour{box-shadow:0 0 18px 3px #e2bd6388;animation:pulse 2s ease-in-out infinite}
@@ -94,6 +94,12 @@ audio{display:block;width:100%}
 
 footer{text-align:center;padding:0 16px 40px;font-size:.9rem}
 #message{min-height:1.6em;color:var(--or2);margin-bottom:12px;overflow-wrap:anywhere}
+.contact{display:flex;flex-direction:column;gap:12px;max-width:400px;margin:26px auto 0}
+.btn-rdv,.btn-contact{display:block;text-align:center;text-decoration:none;border-radius:4px;transition:all .3s}
+.btn-rdv{font:700 13px 'Cinzel Decorative',serif;letter-spacing:.18em;color:#06090f;background:linear-gradient(135deg,#a07828,#c9a84c,#f0d080);padding:16px 20px}
+.btn-rdv:hover{opacity:.88;transform:translateY(-1px)}
+.btn-contact{font:700 19px 'Cormorant Garamond',serif;letter-spacing:.1em;color:#c9a84c;border:1px solid rgba(180,140,60,.4);padding:14px 20px}
+.btn-contact:hover{border-color:#c9a84c;background:rgba(180,140,60,.06)}
 #liens{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 #admin{position:relative;z-index:1;max-width:760px;margin:0 auto 40px;padding:20px 14px;background:#050926ee;border:1px solid #e2bd6366;border-radius:16px}
 #admin h2,#admin h3{font:700 1.6rem 'Cormorant Garamond',serif;color:var(--or)}
@@ -130,6 +136,10 @@ footer{text-align:center;padding:0 16px 40px;font-size:.9rem}
 <footer>
   <p id="message" role="status"></p>
   <button class="btn discret" id="partager" type="button">Partager le calendrier</button>
+  <div class="contact" id="contact">
+    <a class="btn-rdv" href="https://www.sumupbookings.com/illumin-son" target="_blank" rel="noopener">✦ &nbsp;Prendre rendez-vous&nbsp; ✦</a>
+    <a class="btn-contact" href="https://www.linktree.com/illumineson" target="_blank" rel="noopener">Nous contacter</a>
+  </div>
   <nav id="liens" aria-label="Retrouver Illumin&amp;Son"></nav>
 </footer>
 
@@ -202,7 +212,7 @@ footer{text-align:center;padding:0 16px 40px;font-size:.9rem}
       <div id="dFin"></div>
     </div>
     <div class="actions">
-      <button class="btn discret" id="dSon" type="button">Rejouer le Son</button>
+      <button class="btn discret" id="dSon" type="button">Réécouter la signature</button>
       <button class="btn plein" id="dFermer" type="button">Fermer</button>
     </div>
   </div>
@@ -470,7 +480,7 @@ async function chargerContenu(){
 
 /* ===== ADMINISTRATION ===== */
 function initAdmin(){
-  $("admin").hidden=false; $("public").hidden=true; $("etat").hidden=true; $("partager").hidden=true;
+  $("admin").hidden=false; $("public").hidden=true; $("etat").hidden=true; $("partager").hidden=$("contact").hidden=true;
   let pret=false, modifie=false;
   const info = m => $("adminMsg").textContent=m;
   const sel=$("fJour");
